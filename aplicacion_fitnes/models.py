@@ -1,3 +1,4 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 str_habilitado = "Habilitado"
@@ -173,5 +174,6 @@ class MetodoPago(models.Model):
     predeterminado = models.BooleanField(default=False)
     activo = models.BooleanField(default=True)
     fecha_registro = models.DateTimeField(auto_now_add=True)
-    fecha_registro = models.DateTimeField(auto_now_add=True)
+    fecha_actualizacion = models.DateTimeField(auto_now=True)
 
+ 
