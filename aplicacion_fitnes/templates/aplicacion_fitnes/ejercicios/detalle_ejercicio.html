@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Detalle de Ejercicio {{ ejercicio.nombre }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Detalle de Ejercicio: {{ ejercicio.nombre }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card border-dark mb-3">
+            <div class="card-header">{{ ejercicio.get_grupo_muscular_display }}</div>
+            <div class="card-body">
+                <h4 class="card-title">{{ ejercicio.nombre }}</h4>
+                <ul>
+                    <li>Grupo muscular: {{ ejercicio.get_grupo_muscular_display }}</li>
+                    <li>Equipamiento: {{ ejercicio.get_equipamiento_display }}</li>
+                    <li>Activo: {% if ejercicio.activo %}Sí{% else %}No{% endif %}</li>
+                </ul>
+                <div class="col">
+                    <a href="{% url 'listado_ejercicios' %}" class="btn btn-info">Volver</a>
+                    <a href="{% url 'actualizar_ejercicio' ejercicio.id %}" class="btn btn-success" title="Editar {{ ejercicio.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

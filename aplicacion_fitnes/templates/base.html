@@ -1,4 +1,3 @@
-Base · HTML
 {% load static %}
  
 <!DOCTYPE html>
@@ -15,10 +14,12 @@ Base · HTML
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
     <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
     <!-- <link rel="stylesheet" href="{% static 'css/estilos.css' %}"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
  
     <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
     <script src="{% static 'js/jquery_v4.0.0.js' %}"></script>
     <script src="{% static 'js/datatables.js' %}"></script>
+    <script src="{% static 'js/datatables_default.js' %}"></script>
 </head>
  
 <body>
@@ -45,7 +46,29 @@ Base · HTML
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Rutinas</a>
+                        <a class="nav-link" href="{% url 'listado_rutinas' %}">Rutinas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_ejercicios' %}">Ejercicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_entrenadores' %}">Entrenadores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_progresos' %}">Progreso</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">Más</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'listado_usuarios' %}">Usuarios</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_metodos_pago' %}">Métodos de pago</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_auditorias' %}">Auditoría</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_paises' %}">Países</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_regiones' %}">Regiones</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/aplicacion_fitnes/">API REST</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Beneficios</a>
@@ -54,7 +77,15 @@ Base · HTML
                         <a class="nav-link" href="#">Blogs</a>
                     </li>
                 </ul>
-                <a href="#" class="btn btn-outline-light">Iniciar Sesión</a>
+                {% if request.user.is_authenticated %}
+                <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light">Cerrar Sesión <i class="bi bi-box-arrow-right"></i></button>
+                </form>
+                {% else %}
+                <a href="{% url 'registro' %}" class="btn btn-light me-2">Registrarse</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light">Iniciar Sesión</a>
+                {% endif %}
             </div>
         </div>
     </nav>
@@ -62,6 +93,14 @@ Base · HTML
     <!-- CONTENIDO -->
     <div class="container">
         <br>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
         {% block contenido %}
         {% endblock %}
     </div>

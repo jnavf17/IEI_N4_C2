@@ -1,0 +1,202 @@
+[
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 1,
+        "fields": {
+            "nombre": "Press de banca",
+            "grupo_muscular": "pecho",
+            "equipamiento": "barra",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 2,
+        "fields": {
+            "nombre": "Flexiones de pecho",
+            "grupo_muscular": "pecho",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 3,
+        "fields": {
+            "nombre": "Aperturas con mancuernas",
+            "grupo_muscular": "pecho",
+            "equipamiento": "mancuernas",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 4,
+        "fields": {
+            "nombre": "Dominadas",
+            "grupo_muscular": "espalda",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 5,
+        "fields": {
+            "nombre": "Remo con barra",
+            "grupo_muscular": "espalda",
+            "equipamiento": "barra",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 6,
+        "fields": {
+            "nombre": "Jalón al pecho",
+            "grupo_muscular": "espalda",
+            "equipamiento": "maquina",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 7,
+        "fields": {
+            "nombre": "Sentadilla",
+            "grupo_muscular": "piernas",
+            "equipamiento": "barra",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 8,
+        "fields": {
+            "nombre": "Zancadas",
+            "grupo_muscular": "piernas",
+            "equipamiento": "mancuernas",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 9,
+        "fields": {
+            "nombre": "Prensa de piernas",
+            "grupo_muscular": "piernas",
+            "equipamiento": "maquina",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 10,
+        "fields": {
+            "nombre": "Press militar",
+            "grupo_muscular": "hombros",
+            "equipamiento": "barra",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 11,
+        "fields": {
+            "nombre": "Elevaciones laterales",
+            "grupo_muscular": "hombros",
+            "equipamiento": "mancuernas",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 12,
+        "fields": {
+            "nombre": "Curl de bíceps",
+            "grupo_muscular": "brazos",
+            "equipamiento": "mancuernas",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 13,
+        "fields": {
+            "nombre": "Fondos de tríceps",
+            "grupo_muscular": "brazos",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 14,
+        "fields": {
+            "nombre": "Plancha abdominal",
+            "grupo_muscular": "core",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 15,
+        "fields": {
+            "nombre": "Crunch abdominal",
+            "grupo_muscular": "core",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 16,
+        "fields": {
+            "nombre": "Trote continuo",
+            "grupo_muscular": "cardio",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 17,
+        "fields": {
+            "nombre": "Saltar la cuerda",
+            "grupo_muscular": "cardio",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 18,
+        "fields": {
+            "nombre": "Swing con kettlebell",
+            "grupo_muscular": "full_body",
+            "equipamiento": "kettlebell",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 19,
+        "fields": {
+            "nombre": "Burpees",
+            "grupo_muscular": "full_body",
+            "equipamiento": "ninguno",
+            "activo": true
+        }
+    },
+    {
+        "model": "aplicacion_fitnes.ejercicio",
+        "pk": 20,
+        "fields": {
+            "nombre": "Remo con banda elástica",
+            "grupo_muscular": "espalda",
+            "equipamiento": "banda",
+            "activo": true
+        }
+    }
+]

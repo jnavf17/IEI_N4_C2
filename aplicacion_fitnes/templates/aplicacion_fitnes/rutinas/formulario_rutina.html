@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>FitApp - Gestión de Rutina</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Gestión de Rutina</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="text-danger">{{ form.non_field_errors }}</div>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+                <div class="text-danger small">{{ form.nombre.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_estado" class="form-label">Estado:</label>
+                {{ form.estado }}
+                <div class="text-danger small">{{ form.estado.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_entrenador" class="form-label">Entrenador:</label>
+                {{ form.entrenador }}
+                <div class="text-danger small">{{ form.entrenador.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_atleta" class="form-label">Atleta:</label>
+                {{ form.atleta }}
+                <div class="text-danger small">{{ form.atleta.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_fecha_inicio" class="form-label">Fecha de inicio:</label>
+                {{ form.fecha_inicio }}
+                <div class="text-danger small">{{ form.fecha_inicio.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_fecha_fin" class="form-label">Fecha de término:</label>
+                {{ form.fecha_fin }}
+                <div class="text-danger small">{{ form.fecha_fin.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <a href="{% url 'listado_rutinas' %}" class="btn btn-info">Volver</a>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

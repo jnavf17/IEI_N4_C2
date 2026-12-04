@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>FitApp - Registro de Progreso</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Registrar Progreso</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="text-danger">{{ form.non_field_errors }}</div>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_atleta" class="form-label">Atleta:</label>
+                {{ form.atleta }}
+                <div class="text-danger small">{{ form.atleta.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_rutina" class="form-label">Rutina:</label>
+                {{ form.rutina }}
+                <div class="text-danger small">{{ form.rutina.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_fecha" class="form-label">Fecha y hora:</label>
+                {{ form.fecha }}
+                <div class="text-danger small">{{ form.fecha.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_peso_corporal_kg" class="form-label">Peso corporal (kg):</label>
+                {{ form.peso_corporal_kg }}
+                <div class="text-danger small">{{ form.peso_corporal_kg.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_estado" class="form-label">Estado:</label>
+                {{ form.estado }}
+                <div class="text-danger small">{{ form.estado.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <a href="{% url 'listado_progresos' %}" class="btn btn-info">Volver</a>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

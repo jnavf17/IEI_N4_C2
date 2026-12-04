@@ -1,6 +1,3 @@
-
-
-Inicio · HTML
 {% extends 'base.html' %}
  
 {% block titulo %}
@@ -42,9 +39,9 @@ Inicio · HTML
  
             </div>
  
-            <button class="btn btn-primary btn-lg">
+            <a href="{% url 'registro' %}" class="btn btn-primary btn-lg">
                 Pruébalo Gratis por 30 Días
-            </button>
+            </a>
  
         </div>
  
@@ -76,7 +73,7 @@ Inicio · HTML
                             🏋️
                         </div>
  
-                        <h3 class="card-title">Rutinas</h3>
+                        <h3 class="card-title"><a href="{% url 'listado_rutinas' %}" class="text-decoration-none">Rutinas</a></h3>
  
                         <p class="card-text">
                             Registra y organiza tus rutinas
@@ -96,7 +93,7 @@ Inicio · HTML
                             📈
                         </div>
  
-                        <h3 class="card-title">Progreso</h3>
+                        <h3 class="card-title"><a href="{% url 'listado_progresos' %}" class="text-decoration-none">Progreso</a></h3>
  
                         <p class="card-text">
                             Sigue tu peso y mira cómo

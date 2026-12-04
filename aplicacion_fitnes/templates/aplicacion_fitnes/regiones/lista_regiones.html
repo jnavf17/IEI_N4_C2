@@ -28,7 +28,7 @@
                 <tr>
                     <td>{{ region.id }}</td>
                     <td>{{ region.codigo }}</td>
-                    <td>{{ region.region }}</td>
+                    <td>{{ region.nombre }}</td>
                     <td>{{ region.habilitado }}</td>
                 </tr>
                 {% empty %}
@@ -53,7 +53,7 @@
 
 {% endblock %}
 
-{% block scritp %}
+{% block script %}
 <script>
     window.onload = function () {
         new DataTable('#regiones');

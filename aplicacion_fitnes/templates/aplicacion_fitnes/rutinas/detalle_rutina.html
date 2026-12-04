@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Detalle de Rutina {{ rutina.nombre }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Detalle de Rutina: {{ rutina.nombre }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card border-dark mb-3">
+            <div class="card-header">{{ rutina.get_estado_display }}</div>
+            <div class="card-body">
+                <h4 class="card-title">{{ rutina.nombre }}</h4>
+                <ul>
+                    <li>Entrenador: {{ rutina.entrenador.usuario.nombre }}</li>
+                    <li>Atleta: {{ rutina.atleta.nombre }}</li>
+                    <li>Fecha de inicio: {{ rutina.fecha_inicio|date:"d/m/Y"|default:"--" }}</li>
+                    <li>Fecha de término: {{ rutina.fecha_fin|date:"d/m/Y"|default:"--" }}</li>
+                </ul>
+
+                <h5>Ejercicios de la rutina</h5>
+                <table class="table table-sm table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ejercicio</th>
+                            <th>Series</th>
+                            <th>Repeticiones</th>
+                            <th>Peso (kg)</th>
+                            <th>Descanso (seg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in detalle_ejercicios %}
+                        <tr>
+                            <td>{{ item.ejercicio.nombre }}</td>
+                            <td>{{ item.series }}</td>
+                            <td>{{ item.repeticiones }}</td>
+                            <td>{{ item.peso_kg|default_if_none:"--" }}</td>
+                            <td>{{ item.descanso_segundos|default_if_none:"--" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">Esta rutina aún no tiene ejercicios asignados.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="col">
+                    <a href="{% url 'listado_rutinas' %}" class="btn btn-info">Volver</a>
+                    <a href="{% url 'actualizar_rutina' rutina.id %}" class="btn btn-success" title="Editar {{ rutina.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

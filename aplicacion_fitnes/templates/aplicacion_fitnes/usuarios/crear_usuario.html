@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>FitApp - Creación de Usuario</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Agregar Usuario</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="text-danger">{{ form.non_field_errors }}</div>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+                <div class="text-danger small">{{ form.nombre.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_email" class="form-label">Correo electrónico:</label>
+                {{ form.email }}
+                <div class="text-danger small">{{ form.email.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_password" class="form-label">Contraseña:</label>
+                {{ form.password }}
+                <div class="text-danger small">{{ form.password.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_pais" class="form-label">País:</label>
+                {{ form.pais }}
+                <div class="text-danger small">{{ form.pais.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_edad" class="form-label">Edad:</label>
+                {{ form.edad }}
+                <div class="text-danger small">{{ form.edad.errors }}</div>
+            </div>
+            <div class="col">
+                <label for="id_peso" class="form-label">Peso (kg):</label>
+                {{ form.peso }}
+                <div class="text-danger small">{{ form.peso.errors }}</div>
+            </div>
+            <div class="col">
+                <div class="form-check mt-4">
+                    {{ form.activo }}
+                    <label for="id_activo" class="form-check-label">Activo</label>
+                </div>
+                <div class="text-danger small">{{ form.activo.errors }}</div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <a href="{% url 'listado_usuarios' %}" class="btn btn-info">Volver</a>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}
