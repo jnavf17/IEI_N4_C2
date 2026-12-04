@@ -176,3 +176,4 @@ REST_FRAMEWORK = {
     # Formatos de entrada global aceptados por campos DateFields
     'DATE_INPUT_FORMATS': ['%d-%m-%Y'],
 }
+
