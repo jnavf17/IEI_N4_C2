@@ -1,0 +1,7 @@
+DEBUG='True'
+SECRET_KEY='django-insecure-#o_&elm$ytrru&-7bi+r=24=da&j^&3x@%$0uwew*s*u8$@b1_'
+NAME='aplicacion_fitnes'
+HOST='localhost'
+PORT='3306'
+USER='fitnes'
+PASSWORD='ignacio_1721'
