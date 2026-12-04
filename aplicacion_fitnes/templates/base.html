@@ -114,6 +114,26 @@
             Entrena mejor, come mejor y sigue tu progreso
         </p>
     </footer>
+    <script>
+    // Menú desplegable "Más"
+    document.querySelectorAll('.nav-item.dropdown').forEach(function (item) {
+        var boton = item.querySelector('.dropdown-toggle');
+        var menu = item.querySelector('.dropdown-menu');
+        if (!boton || !menu) return;
+        boton.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var abierto = menu.classList.toggle('show');
+            boton.classList.toggle('show', abierto);
+            boton.setAttribute('aria-expanded', abierto);
+        });
+        document.addEventListener('click', function () {
+            menu.classList.remove('show');
+            boton.classList.remove('show');
+            boton.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>
 </body>
  
 {% block script %}{% endblock %}
