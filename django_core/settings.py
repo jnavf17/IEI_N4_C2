@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'aplicacion_fitnes',
+    'drf_yasg',
 ]
 
 MIDDLEWARE = [

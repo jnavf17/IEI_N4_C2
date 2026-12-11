@@ -20,6 +20,20 @@ from django.urls import path, include, re_path
 from django.views.static import serve
 from django.contrib.auth import views as auth_views
 from aplicacion_fitnes import views
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
+
+schema_view = get_schema_view(
+   openapi.Info(
+      title="API de Aplicación de Fitness",
+      default_version='v1',
+      description="Documentación de la API para la aplicación de fitness",
+      terms_of_service="https://www.google.com/policies/terms/",
+      contact=openapi.Contact(email="contact@fitnessapi.com"),
+      license=openapi.License(name="José Navarrete", email='jignacionavarretef14@gmail.com'),
+   ),
+   public=True,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,6 +44,9 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('registro/', views.registro, name='registro'),
+
+    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 
     # Entrega los archivos de la carpeta static/ aunque DEBUG sea False o el servidor
     # de desarrollo no los sirva por su cuenta (css, js).
