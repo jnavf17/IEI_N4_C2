@@ -1,4 +1,6 @@
 from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.contrib.auth.hashers import make_password
 
 from . import models as no
@@ -185,3 +187,89 @@ class CambiarEstadoUsuarioForm(forms.ModelForm):
     class Meta:
         model = no.Usuario
         fields = ['activo']
+
+
+# ---------- Grupos y permisos (README paso 22) ----------
+ACCIONES_PERMISO = {'add': 'Agregar', 'view': 'Ver', 'change': 'Modificar', 'delete': 'Eliminar'}
+
+
+NOMBRES_MODELO = {
+    'pais': 'País', 'region': 'Región', 'provincia': 'Provincia', 'comuna': 'Comuna',
+    'usuario': 'Usuario (atleta)', 'entrenador': 'Entrenador', 'ejercicio': 'Ejercicio',
+    'rutina': 'Rutina', 'rutinaejercicio': 'Ejercicio de rutina', 'progreso': 'Progreso',
+    'progresoejercicio': 'Ejercicio de progreso', 'auditoria': 'Auditoría',
+    'metodopago': 'Método de pago', 'group': 'Grupos y permisos',
+}
+ORDEN_ACCIONES = ['view', 'add', 'change', 'delete']
+
+
+def _etiqueta_permiso(permiso):
+    accion = permiso.codename.split('_', 1)[0]
+    return f'{ACCIONES_PERMISO.get(accion, accion)} {permiso.content_type.model}'
+
+
+class FormularioGrupo(forms.ModelForm):
+    # Solo se ofrecen los permisos de FitApp y los de grupos (app "auth").
+    permissions = forms.ModelMultipleChoiceField(
+        label='Permisos',
+        queryset=Permission.objects.filter(
+            content_type__app_label__in=['aplicacion_fitnes', 'auth'],
+            content_type__model__in=[
+                'pais', 'region', 'provincia', 'comuna', 'usuario', 'entrenador', 'ejercicio',
+                'rutina', 'rutinaejercicio', 'progreso', 'progresoejercicio', 'auditoria',
+                'metodopago', 'group',
+            ],
+        ).select_related('content_type').order_by('content_type__model', 'codename'),
+        required=False,
+        widget=forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input'}),
+    )
+    # Los usuarios que inician sesion son los de django.contrib.auth (no el modelo Usuario de FitApp).
+    usuarios = forms.ModelMultipleChoiceField(
+        label='Usuarios',
+        queryset=get_user_model().objects.all().order_by('username'),
+        required=False,
+        widget=forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input'}),
+    )
+
+    class Meta:
+        model = Group
+        fields = ['name', 'permissions']
+        labels = {'name': 'Nombre del grupo'}
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombre del grupo...', 'type': 'text'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['permissions'].label_from_instance = _etiqueta_permiso
+        self.fields['usuarios'].label_from_instance = lambda u: u.get_username()
+        if self.instance.pk:
+            self.fields['usuarios'].initial = self.instance.user_set.all()
+
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+        if commit:
+            grupo.user_set.set(self.cleaned_data['usuarios'])
+        return grupo
+
+    def permisos_agrupados(self):
+        """Permisos agrupados por entidad, para mostrarlos como lista desplegable."""
+        seleccionados = {str(v) for v in (self['permissions'].value() or [])}
+        grupos = {}
+        for permiso in self.fields['permissions'].queryset:
+            accion = permiso.codename.split('_', 1)[0]
+            grupos.setdefault(permiso.content_type.model, []).append({
+                'id': permiso.pk,
+                'accion': accion,
+                'etiqueta': ACCIONES_PERMISO.get(accion, accion),
+                'marcado': str(permiso.pk) in seleccionados,
+            })
+        resultado = []
+        for modelo, lista in grupos.items():
+            lista.sort(key=lambda x: ORDEN_ACCIONES.index(x['accion']) if x['accion'] in ORDEN_ACCIONES else 99)
+            resultado.append({
+                'modelo': NOMBRES_MODELO.get(modelo, modelo),
+                'permisos': lista,
+                'marcados': sum(1 for x in lista if x['marcado']),
+            })
+        return sorted(resultado, key=lambda g: g['modelo'])

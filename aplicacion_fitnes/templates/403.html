@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>FitApp - Acceso no permitido</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col text-center">
+        <br><br>
+        <h1 class="display-4">403</h1>
+        <h3>No tienes los permisos requeridos para cargar esta vista</h3>
+        <p>Si crees que deberías tener acceso, solicita a un administrador que te asigne a un grupo con el permiso correspondiente.</p>
+        <a href="/" class="btn btn-info">Volver al inicio</a>
+    </div>
+</div>
+{% endblock %}

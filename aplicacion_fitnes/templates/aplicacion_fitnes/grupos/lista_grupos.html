@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Listado de Grupos</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Listado de Grupos</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        {% if perms.auth.add_group %}
+        <a href="{% url 'crear_grupo' %}" class="btn btn-primary">Agregar Grupo</a>
+        {% endif %}
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-striped table-hover" id="grupos">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Permisos</th>
+                    <th>Usuarios</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for grupo in object_list %}
+                <tr>
+                    <td>{{ grupo.id }}</td>
+                    <td>{{ grupo.name }}</td>
+                    <td>{{ grupo.permissions.all|length }}</td>
+                    <td>{% for u in grupo.user_set.all %}{{ u.get_username }}{% if not forloop.last %}, {% endif %}{% empty %}--{% endfor %}</td>
+                    <td class="text-center align-middle">
+                        {% if perms.auth.change_group %}
+                        <a href="{% url 'actualizar_grupo' grupo.id %}" class="btn btn-success btn-sm" title="Editar"><i class="bi bi-pencil-fill"></i></a>
+                        {% endif %}
+                        {% if perms.auth.delete_group %}
+                        <a href="{% url 'eliminar_grupo' grupo.id %}" class="btn btn-danger btn-sm" title="Eliminar"><i class="bi bi-trash3-fill"></i></a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Permisos</th>
+                    <th>Usuarios</th>
+                    <th>Acciones</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    window.onload = function () {
+        $('#grupos').DataTable({
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-center',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+    }
+</script>
+{% endblock %}

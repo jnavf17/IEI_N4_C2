@@ -14,7 +14,9 @@
 
 <div class="row">
     <div class="col">
+        {% if perms.aplicacion_fitnes.add_ejercicio %}
         <a href="{% url 'crear_ejercicio' %}" class="btn btn-primary">Agregar Ejercicio</a>
+        {% endif %}
     </div>
 </div>
 <br>
@@ -42,9 +44,14 @@
                     <td>{{ ejercicio.get_equipamiento_display }}</td>
                     <td>{% if ejercicio.activo %}Sí{% else %}No{% endif %}</td>
                     <td class="text-center align-middle">
+                        {% if perms.aplicacion_fitnes.change_ejercicio %}
                         <a href="{% url 'actualizar_ejercicio' ejercicio.id %}" class="btn btn-success btn-sm" title="Editar"><i class="bi bi-pencil-fill"></i></a>
+                        {% endif %}
                         <a href="{% url 'detalle_ejercicio' ejercicio.id %}" class="btn btn-info btn-sm" title="Detalle"><i class="bi bi-eyeglasses"></i></a>
+                        {% if perms.aplicacion_fitnes.delete_ejercicio %}
                         <a href="{% url 'eliminar_ejercicio' ejercicio.id %}" class="btn btn-danger btn-sm" title="Eliminar"><i class="bi bi-trash3-fill"></i></a>
+                        {% endif %}
+                        {% if perms.aplicacion_fitnes.change_ejercicio %}
                         {% if ejercicio.activo %}
                         <button type="button" class="btn btn-warning btn-sm cambiar-estado"
                             data-url="{% url 'cambiar_estado_ejercicio' ejercicio.id %}" data-current="true"
@@ -53,6 +60,7 @@
                         <button type="button" class="btn btn-secondary btn-sm cambiar-estado"
                             data-url="{% url 'cambiar_estado_ejercicio' ejercicio.id %}" data-current="false"
                             title="Habilitar"><i class="bi bi-toggle-off"></i></button>
+                        {% endif %}
                         {% endif %}
                     </td>
                 </tr>

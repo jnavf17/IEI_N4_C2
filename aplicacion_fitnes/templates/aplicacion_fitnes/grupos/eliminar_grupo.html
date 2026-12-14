@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Eliminar el grupo {{ object.name }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Eliminar el grupo: {{ object.name }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <form method="post">{% csrf_token %}
+
+            <p>¿Está seguro de borrar el grupo "{{ object.name }}"?</p>
+
+            <a href="{% url 'listado_grupos' %}" class="btn btn-info">Volver</a>
+            <input type="submit" class="btn btn-danger" value="Eliminar">
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

@@ -31,6 +31,19 @@ from .serializer import RegionSerializer
 from .serializer import ProvinciaSerializer
 from .serializer import ComunaSerializer
 
+from django.urls import reverse_lazy
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.models import Group
+from django.contrib.messages.views import SuccessMessageMixin
+from django.http import HttpResponseBadRequest
+from django.shortcuts import redirect
+from django.views.generic import CreateView, UpdateView, DetailView, DeleteView
+
+from . import forms as fo
+
 # Create your views here.
 
 def inicio(request):
@@ -47,7 +60,8 @@ class RegionViewSet(viewsets.ModelViewSet):
     queryset = no.Region.objects.all()
     serializer_class = ser.RegionSerializer
 
-class RegionListView(ListView):
+class RegionListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_region'
     model = no.Region
     template_name = 'aplicacion_fitnes/regiones/lista_regiones.html'
 
@@ -64,17 +78,6 @@ class ComunaViewSet(viewsets.ModelViewSet):
 # =====================================================================
 # VISTAS AGREGADAS (se mantienen intactas las vistas de arriba)
 # =====================================================================
-from django.urls import reverse_lazy
-from django.contrib import messages
-from django.contrib.auth import login
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin
-from django.http import HttpResponseBadRequest
-from django.shortcuts import redirect
-from django.views.generic import CreateView, UpdateView, DetailView, DeleteView
-
-from . import forms as fo
 
 
 def registrar_auditoria(request, entidad, entidad_id, accion, anterior=None, nuevo=None):
@@ -129,35 +132,41 @@ class MetodoPagoViewSet(viewsets.ModelViewSet):
 
 
 # ---------- Paises ----------
-class PaisListView(ListView):
+class PaisListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_pais'
     model = no.Pais
     template_name = 'aplicacion_fitnes/paises/lista_paises.html'
 
 
 # ---------- Ejercicios (CRUD completo) ----------
-class ListadoEjercicios(ListView):
+class ListadoEjercicios(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_ejercicio'
     model = no.Ejercicio
     template_name = 'aplicacion_fitnes/ejercicios/lista_ejercicios.html'
 
-class CrearEjercicio(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class CrearEjercicio(LoginRequiredMixin, PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_ejercicio'
     success_message = 'Ejercicio creado correctamente.'
     model = no.Ejercicio
     form_class = fo.EjercicioForm
     success_url = reverse_lazy('listado_ejercicios')
     template_name = 'aplicacion_fitnes/ejercicios/formulario_ejercicio.html'
 
-class ActualizarEjercicio(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class ActualizarEjercicio(LoginRequiredMixin, PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'aplicacion_fitnes.change_ejercicio'
     success_message = 'Ejercicio actualizado correctamente.'
     model = no.Ejercicio
     form_class = fo.EjercicioForm
     success_url = reverse_lazy('listado_ejercicios')
     template_name = 'aplicacion_fitnes/ejercicios/formulario_ejercicio.html'
 
-class DetalleEjercicio(DetailView):
+class DetalleEjercicio(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
+    permission_required = 'aplicacion_fitnes.view_ejercicio'
     model = no.Ejercicio
     template_name = 'aplicacion_fitnes/ejercicios/detalle_ejercicio.html'
 
-class EliminarEjercicio(LoginRequiredMixin, DeleteView):
+class EliminarEjercicio(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'aplicacion_fitnes.delete_ejercicio'
     model = no.Ejercicio
     success_url = reverse_lazy('listado_ejercicios')
     template_name = 'aplicacion_fitnes/ejercicios/eliminar_ejercicio.html'
@@ -168,7 +177,8 @@ class EliminarEjercicio(LoginRequiredMixin, DeleteView):
 
 
 # Eliminado lógico: habilita o deshabilita un ejercicio sin borrarlo de la base de datos.
-class CambiarEstadoEjercicio(LoginRequiredMixin, UpdateView):
+class CambiarEstadoEjercicio(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'aplicacion_fitnes.change_ejercicio'
     model = no.Ejercicio
     form_class = fo.CambiarEstadoEjercicioForm
     http_method_names = ['post']
@@ -184,12 +194,14 @@ class CambiarEstadoEjercicio(LoginRequiredMixin, UpdateView):
 
 
 # ---------- Rutinas (CRUD completo, con registro en Auditoria) ----------
-class ListadoRutinas(ListView):
+class ListadoRutinas(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_rutina'
     model = no.Rutina
     queryset = no.Rutina.objects.select_related('entrenador__usuario', 'atleta')
     template_name = 'aplicacion_fitnes/rutinas/lista_rutinas.html'
 
-class CrearRutina(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class CrearRutina(LoginRequiredMixin, PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_rutina'
     success_message = 'Rutina creada correctamente.'
     model = no.Rutina
     form_class = fo.RutinaForm
@@ -201,7 +213,8 @@ class CrearRutina(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         registrar_auditoria(self.request, 'Rutina', self.object.pk, 'crear', None, self.object.estado)
         return respuesta
 
-class ActualizarRutina(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class ActualizarRutina(LoginRequiredMixin, PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'aplicacion_fitnes.change_rutina'
     success_message = 'Rutina actualizada correctamente.'
     model = no.Rutina
     form_class = fo.RutinaForm
@@ -214,7 +227,8 @@ class ActualizarRutina(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         registrar_auditoria(self.request, 'Rutina', self.object.pk, 'actualizar', estado_anterior, self.object.estado)
         return respuesta
 
-class DetalleRutina(DetailView):
+class DetalleRutina(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
+    permission_required = 'aplicacion_fitnes.view_rutina'
     model = no.Rutina
     queryset = no.Rutina.objects.select_related('entrenador__usuario', 'atleta')
     template_name = 'aplicacion_fitnes/rutinas/detalle_rutina.html'
@@ -224,7 +238,8 @@ class DetalleRutina(DetailView):
         contexto['detalle_ejercicios'] = no.RutinaEjercicio.objects.filter(rutina=self.object).select_related('ejercicio')
         return contexto
 
-class EliminarRutina(LoginRequiredMixin, DeleteView):
+class EliminarRutina(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'aplicacion_fitnes.delete_rutina'
     model = no.Rutina
     success_url = reverse_lazy('listado_rutinas')
     template_name = 'aplicacion_fitnes/rutinas/eliminar_rutina.html'
@@ -236,12 +251,14 @@ class EliminarRutina(LoginRequiredMixin, DeleteView):
 
 
 # ---------- Usuarios (atletas) ----------
-class ListadoUsuarios(ListView):
+class ListadoUsuarios(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_usuario'
     model = no.Usuario
     queryset = no.Usuario.objects.select_related('pais')
     template_name = 'aplicacion_fitnes/usuarios/lista_usuarios.html'
 
-class CambiarEstadoUsuario(LoginRequiredMixin, UpdateView):
+class CambiarEstadoUsuario(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'aplicacion_fitnes.change_usuario'
     model = no.Usuario
     form_class = fo.CambiarEstadoUsuarioForm
     http_method_names = ['post']
@@ -255,7 +272,8 @@ class CambiarEstadoUsuario(LoginRequiredMixin, UpdateView):
     def form_invalid(self, form):
         return HttpResponseBadRequest('Estado no válido.')
 
-class CrearUsuario(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class CrearUsuario(LoginRequiredMixin, PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_usuario'
     success_message = 'Usuario creado correctamente.'
     model = no.Usuario
     form_class = fo.UsuarioForm
@@ -264,12 +282,14 @@ class CrearUsuario(LoginRequiredMixin, SuccessMessageMixin, CreateView):
 
 
 # ---------- Entrenadores ----------
-class ListadoEntrenadores(ListView):
+class ListadoEntrenadores(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_entrenador'
     model = no.Entrenador
     queryset = no.Entrenador.objects.select_related('usuario')
     template_name = 'aplicacion_fitnes/entrenadores/lista_entrenadores.html'
 
-class CrearEntrenador(LoginRequiredMixin, CreateView):
+class CrearEntrenador(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_entrenador'
     model = no.Entrenador
     form_class = fo.EntrenadorForm
     success_url = reverse_lazy('listado_entrenadores')
@@ -277,12 +297,14 @@ class CrearEntrenador(LoginRequiredMixin, CreateView):
 
 
 # ---------- Progreso ----------
-class ListadoProgresos(ListView):
+class ListadoProgresos(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_progreso'
     model = no.Progreso
     queryset = no.Progreso.objects.select_related('atleta', 'rutina')
     template_name = 'aplicacion_fitnes/progresos/lista_progresos.html'
 
-class CrearProgreso(LoginRequiredMixin, CreateView):
+class CrearProgreso(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_progreso'
     model = no.Progreso
     form_class = fo.ProgresoForm
     success_url = reverse_lazy('listado_progresos')
@@ -290,12 +312,14 @@ class CrearProgreso(LoginRequiredMixin, CreateView):
 
 
 # ---------- Metodos de pago ----------
-class ListadoMetodosPago(ListView):
+class ListadoMetodosPago(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_metodopago'
     model = no.MetodoPago
     queryset = no.MetodoPago.objects.select_related('usuario')
     template_name = 'aplicacion_fitnes/metodos_pago/lista_metodos_pago.html'
 
-class CrearMetodoPago(LoginRequiredMixin, CreateView):
+class CrearMetodoPago(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'aplicacion_fitnes.add_metodopago'
     model = no.MetodoPago
     form_class = fo.MetodoPagoForm
     success_url = reverse_lazy('listado_metodos_pago')
@@ -303,10 +327,44 @@ class CrearMetodoPago(LoginRequiredMixin, CreateView):
 
 
 # ---------- Auditoria (solo lectura) ----------
-class ListadoAuditorias(ListView):
+class ListadoAuditorias(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'aplicacion_fitnes.view_auditoria'
     model = no.Auditoria
     queryset = no.Auditoria.objects.order_by('-fecha')
     template_name = 'aplicacion_fitnes/auditoria/lista_auditorias.html'
+
+
+# ---------- Grupos y permisos (README paso 22) ----------
+class GrupoBaseMixin(LoginRequiredMixin, PermissionRequiredMixin):
+    model = Group
+
+class ListadoGrupos(GrupoBaseMixin, ListView):
+    permission_required = 'auth.view_group'
+    queryset = Group.objects.prefetch_related('permissions', 'user_set').order_by('name')
+    template_name = 'aplicacion_fitnes/grupos/lista_grupos.html'
+
+class CrearGrupo(GrupoBaseMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'auth.add_group'
+    success_message = 'Grupo creado correctamente.'
+    form_class = fo.FormularioGrupo
+    success_url = reverse_lazy('listado_grupos')
+    template_name = 'aplicacion_fitnes/grupos/formulario_grupo.html'
+
+class ActualizarGrupo(GrupoBaseMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'auth.change_group'
+    success_message = 'Grupo actualizado correctamente.'
+    form_class = fo.FormularioGrupo
+    success_url = reverse_lazy('listado_grupos')
+    template_name = 'aplicacion_fitnes/grupos/formulario_grupo.html'
+
+class EliminarGrupo(GrupoBaseMixin, DeleteView):
+    permission_required = 'auth.delete_group'
+    success_url = reverse_lazy('listado_grupos')
+    template_name = 'aplicacion_fitnes/grupos/eliminar_grupo.html'
+
+    def form_valid(self, form):
+        messages.success(self.request, f'Grupo "{self.object.name}" eliminado correctamente.')
+        return super().form_valid(form)
 
 
 # ---------- Registro de nuevos usuarios (README paso 21) ----------

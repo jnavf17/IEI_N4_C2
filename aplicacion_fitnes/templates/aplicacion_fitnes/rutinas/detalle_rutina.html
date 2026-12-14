@@ -55,7 +55,9 @@
 
                 <div class="col">
                     <a href="{% url 'listado_rutinas' %}" class="btn btn-info">Volver</a>
+                    {% if perms.aplicacion_fitnes.change_rutina %}
                     <a href="{% url 'actualizar_rutina' rutina.id %}" class="btn btn-success" title="Editar {{ rutina.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                    {% endif %}
                 </div>
             </div>
         </div>

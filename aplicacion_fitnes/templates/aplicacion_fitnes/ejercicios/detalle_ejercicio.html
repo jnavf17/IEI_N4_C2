@@ -25,7 +25,9 @@
                 </ul>
                 <div class="col">
                     <a href="{% url 'listado_ejercicios' %}" class="btn btn-info">Volver</a>
+                    {% if perms.aplicacion_fitnes.change_ejercicio %}
                     <a href="{% url 'actualizar_ejercicio' ejercicio.id %}" class="btn btn-success" title="Editar {{ ejercicio.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                    {% endif %}
                 </div>
             </div>
         </div>

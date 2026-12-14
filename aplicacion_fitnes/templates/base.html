@@ -45,27 +45,48 @@
                             <span class="visually-hidden">(current)</span>
                         </a>
                     </li>
+                    {% if perms.aplicacion_fitnes.view_rutina %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'listado_rutinas' %}">Rutinas</a>
                     </li>
+                    {% endif %}
+                    {% if perms.aplicacion_fitnes.view_ejercicio %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'listado_ejercicios' %}">Ejercicios</a>
                     </li>
+                    {% endif %}
+                    {% if perms.aplicacion_fitnes.view_entrenador %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'listado_entrenadores' %}">Entrenadores</a>
                     </li>
+                    {% endif %}
+                    {% if perms.aplicacion_fitnes.view_progreso %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'listado_progresos' %}">Progreso</a>
                     </li>
+                    {% endif %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">Más</a>
                         <ul class="dropdown-menu">
+                            {% if perms.auth.view_group %}
+                            <li><a class="dropdown-item" href="{% url 'listado_grupos' %}">Grupos y permisos</a></li>
+                            {% endif %}
+                            {% if perms.aplicacion_fitnes.view_usuario %}
                             <li><a class="dropdown-item" href="{% url 'listado_usuarios' %}">Usuarios</a></li>
+                            {% endif %}
+                            {% if perms.aplicacion_fitnes.view_metodopago %}
                             <li><a class="dropdown-item" href="{% url 'listado_metodos_pago' %}">Métodos de pago</a></li>
+                            {% endif %}
+                            {% if perms.aplicacion_fitnes.view_auditoria %}
                             <li><a class="dropdown-item" href="{% url 'listado_auditorias' %}">Auditoría</a></li>
+                            {% endif %}
+                            {% if perms.aplicacion_fitnes.view_pais %}
                             <li><a class="dropdown-item" href="{% url 'listado_paises' %}">Países</a></li>
+                            {% endif %}
+                            {% if perms.aplicacion_fitnes.view_region %}
                             <li><a class="dropdown-item" href="{% url 'listado_regiones' %}">Regiones</a></li>
+                            {% endif %}
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="/aplicacion_fitnes/">API REST</a></li>
                         </ul>
@@ -114,8 +135,10 @@
             Entrena mejor, come mejor y sigue tu progreso
         </p>
     </footer>
-    <script>
-    // Menú desplegable "Más"
+</body>
+ 
+<script>
+    // Menú desplegable "Más": funciona con cualquier versión de bootstrap.bundle.js
     document.querySelectorAll('.nav-item.dropdown').forEach(function (item) {
         var boton = item.querySelector('.dropdown-toggle');
         var menu = item.querySelector('.dropdown-menu');
@@ -134,8 +157,6 @@
         });
     });
 </script>
-</body>
- 
 {% block script %}{% endblock %}
  
 </html>

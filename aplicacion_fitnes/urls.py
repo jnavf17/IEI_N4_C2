@@ -52,4 +52,9 @@ urlpatterns = [
     path('metodos_pago/crear_metodo_pago', views.CrearMetodoPago.as_view(), name='crear_metodo_pago'),
 
     path('auditoria/listado_auditorias', views.ListadoAuditorias.as_view(), name='listado_auditorias'),
+
+    path('grupos/listado_grupos', views.ListadoGrupos.as_view(), name='listado_grupos'),
+    path('grupos/crear_grupo', views.CrearGrupo.as_view(), name='crear_grupo'),
+    path('grupos/<int:pk>/actualizar_grupo', views.ActualizarGrupo.as_view(), name='actualizar_grupo'),
+    path('grupos/<int:pk>/eliminar_grupo', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
 ]
